@@ -8,11 +8,17 @@
 //   - Tiene que tener las etiquetas <html> y <body>.
 //
 // La prop `children` es la página que estás visitando (o el layout que la envuelve).
+//
+// Clase 8 · <CartProvider> envuelve a toda la app: así el carrito es GLOBAL y lo pueden usar
+// la Navbar, los botones de "Agregar al carrito" y la página /cart, sin pasar props.
+// ¿Y este archivo no se vuelve Client Component? ¡NO! Sigue siendo un Server Component,
+// y todo lo que entra por {children} (tus páginas) también. Lo explica /estado-global#seccion-4.
 
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { CartProvider } from "@/context/CartContext";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -47,14 +53,17 @@ export default function RootLayout({
         className="flex min-h-full flex-col bg-zinc-50 text-zinc-900"
         suppressHydrationWarning
       >
-        <Navbar />
+        {/* El Provider envuelve a la Navbar Y a las páginas: los dos tienen que leer el mismo carrito */}
+        <CartProvider>
+          <Navbar />
 
-        {/* Acá adentro se renderiza la página de la ruta actual */}
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
-          {children}
-        </main>
+          {/* Acá adentro se renderiza la página de la ruta actual */}
+          <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+            {children}
+          </main>
 
-        <Footer />
+          <Footer />
+        </CartProvider>
       </body>
     </html>
   );

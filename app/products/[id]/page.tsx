@@ -46,7 +46,7 @@ export default async function ProductDetailPage({
 
           {/* Clase 5: el mismo botón con clases condicionales que usa ProductCard */}
           <div className="mt-6">
-            <AddToCartButton stock={product.stock} />
+            <AddToCartButton product={product} />
           </div>
           <Link href="/cart" className="mt-2 text-center text-sm text-pink-700 hover:underline">
             Ver carrito →

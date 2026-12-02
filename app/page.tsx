@@ -151,6 +151,30 @@ const routesClass7 = [
   },
 ];
 
+// Rutas de la clase 8: estado global
+const routesClass8 = [
+  {
+    file: "app/estado-global/page.tsx",
+    url: "/estado-global",
+    note: "Laboratorio: prop drilling, Context API, Redux Toolkit y Zustand",
+  },
+  {
+    file: "app/estado-global/practica/layout.tsx",
+    url: "/estado-global/practica",
+    note: "Práctica: el carrito que todavía no suma nada",
+  },
+  {
+    file: "context/CartContext.tsx",
+    url: "/products",
+    note: "Práctica terminada: «Agregar al carrito» sube el numerito de la Navbar",
+  },
+  {
+    file: "components/CartView.tsx",
+    url: "/cart",
+    note: "El carrito global: lista, total, quitar y vaciar",
+  },
+];
+
 export default function HomePage() {
   return (
     <div className="flex flex-col gap-10">
@@ -204,6 +228,11 @@ export default function HomePage() {
         title="Clase 7 · Formularios en React y Next.js"
         subtitle="Controlados, no controlados, validación, Server Actions, useActionState y React Hook Form + Zod."
         rows={routesClass7}
+      />
+      <RoutesTable
+        title="Clase 8 · Estado global"
+        subtitle="Prop drilling, Context API, Redux Toolkit y Zustand. Y el carrito de la tienda, ahora global de verdad."
+        rows={routesClass8}
       />
     </div>
   );

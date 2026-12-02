@@ -47,7 +47,7 @@ export default function ProductCard({ product }: { product: Product }) {
       <p className="mt-auto pt-3 text-lg font-bold">{formatPrice(product.price)}</p>
 
       <div className="mt-3">
-        <AddToCartButton stock={product.stock} />
+        <AddToCartButton product={product} />
       </div>
     </article>
   );

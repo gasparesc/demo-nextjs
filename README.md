@@ -15,6 +15,7 @@ Cada clase tiene su propia guía con un recorrido paso a paso. Te dicen qué abr
 | 5 | Estilos con Tailwind CSS: utility-first, responsive, `hover:`, `dark:` y clases condicionales | [README-CLASE-05.md](README-CLASE-05.md) |
 | 6 | Efectos y fetching de APIs: `useEffect`, custom hooks, fetch en el servidor y caché | [README-CLASE-06.md](README-CLASE-06.md) |
 | 7 | Formularios: controlados, no controlados, validación, Server Actions, `useActionState` y React Hook Form + Zod | [README-CLASE-07.md](README-CLASE-07.md) |
+| 8 | Estado global: prop drilling, Context API, Redux Toolkit y Zustand. El carrito de la tienda pasa a ser global | [README-CLASE-08.md](README-CLASE-08.md) |
 
 ## Cómo correrlo en tu compu
 
@@ -48,7 +49,7 @@ app/
 │       ├── page.tsx            → /products/1, /products/2, ...
 │       └── not-found.tsx       → 404 de productos (ej: /products/999)
 ├── cart/
-│   └── page.tsx                → /cart
+│   └── page.tsx                → /cart  (desde la clase 8 muestra el carrito global de verdad)
 ├── dashboard/
 │   ├── layout.tsx              → Sidebar del dashboard (con un contador que no se reinicia)
 │   ├── error.tsx               → Pantalla de error del dashboard
@@ -76,14 +77,19 @@ app/
 │   ├── actions.ts              → Las Server Actions del laboratorio ("use server")
 │   ├── practica/               → /formularios/practica  (el formulario que todavía no hace nada)
 │   └── registro/               → /formularios/registro  (la práctica terminada)
+├── estado-global/
+│   ├── page.tsx                → /estado-global  (laboratorio de Context API, Redux Toolkit y Zustand)
+│   └── practica/               → /estado-global/practica  (el carrito que todavía no suma nada)
 ├── catalogo/
 │   ├── layout.tsx              → Menú de categorías + comparación <Link> vs <a>
 │   └── [[...filtros]]/page.tsx → /catalogo, /catalogo/ropa, /catalogo/ropa/remeras, ...
 └── shop/
     └── [...slug]/page.tsx      → /shop/ropa, /shop/ropa/remeras/verano, ...
 
-components/   → Piezas reutilizables: Navbar, Footer, Sidebar, ProductCard, AddToCartButton, etc.
-              components/estilos/, components/fetching/ y components/formularios/ tienen las demos de las clases 5, 6 y 7
+components/   → Piezas reutilizables: Navbar, Footer, Sidebar, ProductCard, AddToCartButton, CartView, etc.
+              components/estilos/, fetching/, formularios/ y estado-global/ tienen las demos de las clases 5 a 8
+context/      → CartContext.tsx: el carrito global de la tienda, con Context API (clase 8)
+store/        → useCartStore.ts: el mismo carrito, con Zustand (clase 8)
 hooks/        → useFetch.ts: nuestro primer custom hook (clase 6)
 lib/          → products.ts: los datos de prueba y funciones para buscarlos y filtrarlos.
               fakestore.ts: los tipos de los productos de la FakeStore API (clase 6).
