@@ -31,7 +31,10 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
+# Clase 10 · .env.local (y cualquier .env) NUNCA se sube: tiene tus claves.
+# .env.example SÍ se sube: tiene solo los NOMBRES, para que el equipo sepa qué completar.
 .env*
+!.env.example
 
 # vercel
 .vercel

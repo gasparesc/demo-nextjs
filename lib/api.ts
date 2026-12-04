@@ -18,13 +18,19 @@
 // Por eso esta instancia se usa desde Client Components. En el servidor no hace falta pegarle
 // por HTTP a tu propia API: llamás directo a la función (lib/db-productos.ts).
 //
-// 📌 La dirección queda escrita a mano a propósito. En la clase 10 la pasamos a una variable de
-// entorno (.env), que es como se hace en un proyecto real.
+// Clase 10 · La dirección ya NO está escrita a mano: sale de una VARIABLE DE ENTORNO.
+//   - En tu compu, de .env.local:        NEXT_PUBLIC_API_URL=http://localhost:3000/api
+//   - En Vercel, de Settings → Environment Variables: NEXT_PUBLIC_API_URL=https://tu-proyecto.vercel.app/api
+// Mismo código, distinta dirección según dónde corra. Lleva NEXT_PUBLIC_ porque esta instancia se
+// usa en Client Components (el navegador tiene que conocerla). Y no es un secreto: es una URL.
+//
+// Si la variable no existe (por ejemplo, todavía no creaste .env.local), usamos "/api": como
+// nuestra API vive en este mismo proyecto, funciona igual.
 
 import axios from "axios";
 
 export const api = axios.create({
-  baseURL: "/api",
+  baseURL: process.env.NEXT_PUBLIC_API_URL || "/api",
   timeout: 5000, // si el servidor tarda más de 5 segundos, Axios corta y salta al catch
   // withCredentials: true, // ← hace falta si tu backend está en OTRO dominio (Express en :4000)
   //                           y usa cookies. Con la API en el mismo Next.js, las cookies viajan solas.

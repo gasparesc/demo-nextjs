@@ -4,12 +4,37 @@
 // sirve para todos los productos. El valor de la URL llega en `params`.
 // En un Server Component, Next.js nos pasa `params` como PROP (es una Promise, por eso el await).
 
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AddToCartButton from "@/components/AddToCartButton";
 import ProductImage from "@/components/ProductImage";
 import ParamsClientViewer from "@/components/ParamsClientViewer";
 import { formatPrice, getProductById } from "@/lib/products";
+
+// Clase 10 · METADATA DINÁMICA (SEO). Como cada producto es distinto, el título de la pestaña
+// también: "Remera Vice City | Leonida Store" (el "| Leonida Store" lo agrega el template del
+// layout raíz). Recibe los mismos params que la página.
+// Probalo: compartí /products/2 por WhatsApp (ya deployado) y mirá la tarjetita con la foto.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const product = getProductById(id);
+  if (!product) return { title: "Producto no encontrado" };
+
+  return {
+    title: product.name,
+    description: product.description,
+    openGraph: {
+      title: product.name,
+      description: product.description,
+      images: [product.image], // la foto que aparece en la tarjetita de WhatsApp
+    },
+  };
+}
 
 export default async function ProductDetailPage({
   params,

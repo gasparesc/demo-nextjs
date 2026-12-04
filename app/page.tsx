@@ -209,6 +209,35 @@ const routesClass9 = [
   },
 ];
 
+// Rutas de la clase 10: variables de entorno, optimización y deploy
+const routesClass10 = [
+  {
+    file: "app/produccion/page.tsx",
+    url: "/produccion",
+    note: "Laboratorio: .env, next/image, metadata, build, Vercel e IA",
+  },
+  {
+    file: "app/produccion/practica/page.tsx",
+    url: "/produccion/practica",
+    note: "Práctica: la vitrina que todavía no está lista para producción",
+  },
+  {
+    file: "app/produccion/vitrina/page.tsx",
+    url: "/produccion/vitrina",
+    note: "Práctica terminada: metadata, loading.tsx, <Image /> y .env",
+  },
+  {
+    file: "app/produccion/vitrina/error.tsx",
+    url: "/produccion/vitrina?romper=1",
+    note: "La vitrina rota a propósito: la atrapa error.tsx",
+  },
+  {
+    file: "app/products/[id]/page.tsx",
+    url: "/products/2",
+    note: "generateMetadata: el título de la pestaña cambia con cada producto",
+  },
+];
+
 export default function HomePage() {
   return (
     <div className="flex flex-col gap-10">
@@ -272,6 +301,11 @@ export default function HomePage() {
         title="Clase 9 · Backend, autenticación y seguridad de rutas"
         subtitle="Axios, CORS, Route Handlers, cookies HttpOnly y el proxy. La tienda ahora tiene un login de verdad y una zona privada."
         rows={routesClass9}
+      />
+      <RoutesTable
+        title="Clase 10 · Variables de entorno, optimización y deploy"
+        subtitle="De localhost a producción: .env.local, next/image, metadata, loading.tsx, npm run build y Vercel."
+        rows={routesClass10}
       />
     </div>
   );

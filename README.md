@@ -17,6 +17,7 @@ Cada clase tiene su propia guía con un recorrido paso a paso. Te dicen qué abr
 | 7 | Formularios: controlados, no controlados, validación, Server Actions, `useActionState` y React Hook Form + Zod | [README-CLASE-07.md](README-CLASE-07.md) |
 | 8 | Estado global: prop drilling, Context API, Redux Toolkit y Zustand. El carrito de la tienda pasa a ser global | [README-CLASE-08.md](README-CLASE-08.md) |
 | 9 | Backend con Axios, CORS, Route Handlers, cookies HttpOnly y protección de rutas con el proxy. La tienda tiene login de verdad | [README-CLASE-09.md](README-CLASE-09.md) |
+| 10 | Variables de entorno, imágenes y fuentes optimizadas, SEO, `npm run build` y deploy en Vercel. Y cómo usar la IA con criterio | [README-CLASE-10.md](README-CLASE-10.md) |
 
 ## Cómo correrlo en tu compu
 
@@ -90,6 +91,11 @@ app/
 │   ├── ingresar/               → /backend/ingresar  (el login de verdad: guarda una cookie HttpOnly)
 │   ├── panel/                  → /backend/panel y /backend/panel/ventas/2026  (zona privada)
 │   └── practica/               → /backend/practica  (Axios, login y zona privada que todavía no funcionan)
+├── produccion/
+│   ├── page.tsx                → /produccion  (laboratorio de .env, next/image, metadata, build y Vercel)
+│   ├── actions.ts              → La Server Action de la sección 1
+│   ├── practica/               → /produccion/practica  (la vitrina que todavía no está lista para producción)
+│   └── vitrina/                → /produccion/vitrina  (la práctica terminada: metadata, loading.tsx y error.tsx)
 ├── catalogo/
 │   ├── layout.tsx              → Menú de categorías + comparación <Link> vs <a>
 │   └── [[...filtros]]/page.tsx → /catalogo, /catalogo/ropa, /catalogo/ropa/remeras, ...
@@ -97,7 +103,7 @@ app/
     └── [...slug]/page.tsx      → /shop/ropa, /shop/ropa/remeras/verano, ...
 
 components/   → Piezas reutilizables: Navbar, Footer, Sidebar, ProductCard, AddToCartButton, CartView, etc.
-              components/estilos/, fetching/, formularios/, estado-global/ y backend/ tienen las demos de las clases 5 a 9
+              components/estilos/, fetching/, formularios/, estado-global/, backend/ y produccion/ tienen las demos de las clases 5 a 10
 context/      → CartContext.tsx: el carrito global de la tienda, con Context API (clase 8)
 store/        → useCartStore.ts: el mismo carrito, con Zustand (clase 8)
 hooks/        → useFetch.ts: nuestro primer custom hook (clase 6)
@@ -110,6 +116,7 @@ public/       → Archivos estáticos. logo.svg se usa en la Navbar como "/logo.
               public/gta/ tiene las imágenes de los productos y la del inicio
 proxy.ts      → Corre ANTES de cada visita: escribe en la terminal en /dashboard/* (clase 3)
               y protege /backend/panel/* (clase 9)
+.env.example  → Los NOMBRES de las variables de entorno. Copialo como .env.local y completalo (clase 10)
 ```
 
 ## Un tip para leer el código

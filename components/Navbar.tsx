@@ -24,6 +24,7 @@ const links = [
   { href: "/formularios", label: "Formularios" },
   { href: "/estado-global", label: "Estado global" },
   { href: "/backend", label: "Backend y auth" },
+  { href: "/produccion", label: "Deploy" }, // Clase 10
   { href: "/cart", label: "Carrito" },
   // Clase 9 · "Ingresar" ahora lleva al login DE VERDAD (con cookie HttpOnly).
   // El login de la clase 4 (/login) sigue funcionando: está en la tabla de la página de inicio.

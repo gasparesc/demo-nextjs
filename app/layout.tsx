@@ -31,8 +31,22 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Clase 10 · SEO. Esto es lo que ven Google y WhatsApp cuando comparten un link de la tienda.
+//   - title.default: el título si la página no dice nada.
+//   - title.template: si una página exporta title: "Remera Vice City", la pestaña dice
+//     "Remera Vice City | Leonida Store" (el %s se reemplaza por el título de la página).
+//   - metadataBase: la dirección del sitio, para armar las URLs completas de las imágenes (og:image).
+//     En Vercel sale sola de una variable de entorno que crea Vercel; en tu compu, localhost.
+const urlDelSitio = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
+
 export const metadata: Metadata = {
-  title: "Leonida Store · Demo Next.js",
+  metadataBase: new URL(urlDelSitio),
+  title: {
+    default: "Leonida Store · Demo Next.js",
+    template: "%s | Leonida Store",
+  },
   description: "Tienda de ejemplo para aprender Next.js y el App Router",
 };
 

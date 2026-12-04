@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "fakestoreapi.com", pathname: "/img/**" },
+      // PASO 4 (clase 10) · { protocol: "https", hostname: "raw.githubusercontent.com" },
     ],
   },
 
