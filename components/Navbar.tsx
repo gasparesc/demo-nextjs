@@ -23,17 +23,25 @@ const links = [
   { href: "/fetching", label: "Fetching" },
   { href: "/formularios", label: "Formularios" },
   { href: "/estado-global", label: "Estado global" },
+  { href: "/backend", label: "Backend y auth" },
   { href: "/cart", label: "Carrito" },
-  { href: "/login", label: "Ingresar" },
+  // Clase 9 · "Ingresar" ahora lleva al login DE VERDAD (con cookie HttpOnly).
+  // El login de la clase 4 (/login) sigue funcionando: está en la tabla de la página de inicio.
+  { href: "/backend/ingresar", label: "Ingresar" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
   const { totalItems } = useCart(); // ← estado global (clase 8)
 
-  // Un link está activo si la URL actual es igual o "cuelga" de él
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  // Un link está activo si la URL actual es igual o "cuelga" de él.
+  // Si cuelga de dos (/backend y /backend/ingresar), gana el más largo: el más específico.
+  const coincide = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  const activo = links
+    .filter((link) => coincide(link.href))
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+  const isActive = (href: string) => href === activo;
 
   return (
     <header className="border-b border-zinc-200 bg-white">

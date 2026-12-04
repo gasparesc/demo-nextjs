@@ -175,6 +175,40 @@ const routesClass8 = [
   },
 ];
 
+// Rutas de la clase 9: backend con Axios, autenticación y seguridad de rutas
+const routesClass9 = [
+  {
+    file: "app/backend/page.tsx",
+    url: "/backend",
+    note: "Laboratorio: Axios, CORS, route.ts, cookies, proxy y matcher",
+  },
+  {
+    file: "app/api/productos/route.ts",
+    url: "/api/productos",
+    note: "Endpoint de API con GET y POST (lo consumimos con Axios)",
+  },
+  {
+    file: "app/backend/practica/page.tsx",
+    url: "/backend/practica",
+    note: "Práctica: Axios, login y zona privada que todavía no funcionan",
+  },
+  {
+    file: "app/backend/ingresar/page.tsx",
+    url: "/backend/ingresar",
+    note: "Práctica terminada: login que guarda una cookie HttpOnly",
+  },
+  {
+    file: "app/backend/panel/page.tsx",
+    url: "/backend/panel",
+    note: "Zona privada: sin sesión, proxy.ts te manda al login",
+  },
+  {
+    file: "app/backend/panel/ventas/[anio]/page.tsx",
+    url: "/backend/panel/ventas/2026",
+    note: "Subruta protegida por el matcher /backend/panel/:path*",
+  },
+];
+
 export default function HomePage() {
   return (
     <div className="flex flex-col gap-10">
@@ -233,6 +267,11 @@ export default function HomePage() {
         title="Clase 8 · Estado global"
         subtitle="Prop drilling, Context API, Redux Toolkit y Zustand. Y el carrito de la tienda, ahora global de verdad."
         rows={routesClass8}
+      />
+      <RoutesTable
+        title="Clase 9 · Backend, autenticación y seguridad de rutas"
+        subtitle="Axios, CORS, Route Handlers, cookies HttpOnly y el proxy. La tienda ahora tiene un login de verdad y una zona privada."
+        rows={routesClass9}
       />
     </div>
   );

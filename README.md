@@ -2,7 +2,7 @@
 
 ¡Hola! 👋 Esta es **Leonida Store**, una tienda online de ejemplo con temática **Vice City** (autos, motos, ropa y accesorios) para que aprendas Next.js con el **App Router** tocando código de verdad.
 
-No tiene backend: los productos son datos de prueba que viven en un archivo. Así que podés romper, cambiar y probar todo lo que quieras sin miedo.
+No tiene base de datos: los productos y usuarios son datos de prueba que viven en archivos o en la memoria del servidor. Así que podés romper, cambiar y probar todo lo que quieras sin miedo.
 
 ## Guías por clase
 
@@ -16,6 +16,7 @@ Cada clase tiene su propia guía con un recorrido paso a paso. Te dicen qué abr
 | 6 | Efectos y fetching de APIs: `useEffect`, custom hooks, fetch en el servidor y caché | [README-CLASE-06.md](README-CLASE-06.md) |
 | 7 | Formularios: controlados, no controlados, validación, Server Actions, `useActionState` y React Hook Form + Zod | [README-CLASE-07.md](README-CLASE-07.md) |
 | 8 | Estado global: prop drilling, Context API, Redux Toolkit y Zustand. El carrito de la tienda pasa a ser global | [README-CLASE-08.md](README-CLASE-08.md) |
+| 9 | Backend con Axios, CORS, Route Handlers, cookies HttpOnly y protección de rutas con el proxy. La tienda tiene login de verdad | [README-CLASE-09.md](README-CLASE-09.md) |
 
 ## Cómo correrlo en tu compu
 
@@ -57,8 +58,11 @@ app/
 │   ├── analytics/page.tsx      → /dashboard/analytics
 │   ├── settings/page.tsx       → /dashboard/settings
 │   └── reports/page.tsx        → /dashboard/reports (tiene un botón que rompe todo a propósito)
-├── api/
-│   └── products/route.ts       → /api/products (devuelve JSON, no una página)
+├── api/                        → Endpoints de API (route.ts): devuelven JSON, no una página
+│   ├── products/route.ts       → /api/products (clase 3)
+│   ├── productos/route.ts      → /api/productos · GET y POST (clase 9)
+│   ├── productos/[id]/route.ts → /api/productos/1 · GET y DELETE (el DELETE pide sesión)
+│   └── externo/, inseguro/, eco/ → Endpoints de las demos de la clase 9 (CORS, seguridad, interceptores)
 │
 ├── (auth)/                     → Grupo de rutas: los paréntesis NO aparecen en la URL
 │   ├── layout.tsx              → Tarjeta centrada que comparten login y register
@@ -80,6 +84,12 @@ app/
 ├── estado-global/
 │   ├── page.tsx                → /estado-global  (laboratorio de Context API, Redux Toolkit y Zustand)
 │   └── practica/               → /estado-global/practica  (el carrito que todavía no suma nada)
+├── backend/
+│   ├── page.tsx                → /backend  (laboratorio de Axios, CORS, route.ts, cookies y proxy)
+│   ├── actions.ts              → Las Server Actions del laboratorio
+│   ├── ingresar/               → /backend/ingresar  (el login de verdad: guarda una cookie HttpOnly)
+│   ├── panel/                  → /backend/panel y /backend/panel/ventas/2026  (zona privada)
+│   └── practica/               → /backend/practica  (Axios, login y zona privada que todavía no funcionan)
 ├── catalogo/
 │   ├── layout.tsx              → Menú de categorías + comparación <Link> vs <a>
 │   └── [[...filtros]]/page.tsx → /catalogo, /catalogo/ropa, /catalogo/ropa/remeras, ...
@@ -87,16 +97,19 @@ app/
     └── [...slug]/page.tsx      → /shop/ropa, /shop/ropa/remeras/verano, ...
 
 components/   → Piezas reutilizables: Navbar, Footer, Sidebar, ProductCard, AddToCartButton, CartView, etc.
-              components/estilos/, fetching/, formularios/ y estado-global/ tienen las demos de las clases 5 a 8
+              components/estilos/, fetching/, formularios/, estado-global/ y backend/ tienen las demos de las clases 5 a 9
 context/      → CartContext.tsx: el carrito global de la tienda, con Context API (clase 8)
 store/        → useCartStore.ts: el mismo carrito, con Zustand (clase 8)
 hooks/        → useFetch.ts: nuestro primer custom hook (clase 6)
 lib/          → products.ts: los datos de prueba y funciones para buscarlos y filtrarlos.
               fakestore.ts: los tipos de los productos de la FakeStore API (clase 6).
               usuarios.ts y schemas/registro.ts: la "base de datos" de mentira y el esquema de Zod (clase 7)
+              api.ts: la instancia de Axios. sesion.ts: login, sesiones y cookie HttpOnly.
+              db-productos.ts: la "base de datos" de /api/productos (clase 9)
 public/       → Archivos estáticos. logo.svg se usa en la Navbar como "/logo.svg".
               public/gta/ tiene las imágenes de los productos y la del inicio
-proxy.ts      → Se ejecuta antes de cada visita a /dashboard/* (mirá la terminal)
+proxy.ts      → Corre ANTES de cada visita: escribe en la terminal en /dashboard/* (clase 3)
+              y protege /backend/panel/* (clase 9)
 ```
 
 ## Un tip para leer el código
